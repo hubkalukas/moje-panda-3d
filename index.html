@@ -4,9 +4,16 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
   <title>Moje Panda 3D | PC, Mobil &amp; Watch Fit 5</title>
+  <link rel="preload" as="image" href="common/panda_0.png" />
+  <link rel="preload" as="image" href="common/phone_bg_day.jpg" />
   <link rel="stylesheet" href="app.css" />
 </head>
 <body>
+  <div id="boot-loader" class="boot-loader">
+    <img src="common/panda_0.png" class="boot-panda" alt="" />
+    <div class="boot-title">Moje Panda 3D</div>
+    <div class="boot-bar"><div class="boot-fill"></div></div>
+  </div>
   <div id="app" class="app-shell">
     <!-- ==================== LEVA / HLAVNI 3D HERNI SCENA ==================== -->
     <div class="stage-pane">
@@ -143,7 +150,7 @@
     </aside>
   </div>
 
-  <script src="catalog.js"></script>
-  <script src="app.js"></script>
+  <script src="catalog.js" defer></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

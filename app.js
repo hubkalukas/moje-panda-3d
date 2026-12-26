@@ -590,7 +590,7 @@
             var sel = !e.me && e.id === lbBuddyId;
             return '<div class="lb-row' + (e.me ? ' me' : '') + (sel ? ' selected' : '') + '" onclick="' + (e.me ? 'window._triggerBuddyHug()' : ("window._triggerBuddyHug('" + e.id + "')")) + '">' +
               '<div class="lb-rank ' + rCls + '">' + rk + '</div>' +
-              '<img class="lb-avatar" src="' + (PANDAS[e.pandaIdx] || PANDAS[0]).img + '"/>' +
+              '<img class="lb-avatar" src="' + (PANDAS[e.pandaIdx] || PANDAS[0]).img + '" loading="lazy" decoding="async"/>' +
               '<div class="lb-info"><div class="lb-pname">' + escHtml(e.name) + (e.me ? ' (Ty)' : '') + '</div>' +
               '<div class="lb-pmeta">L' + e.level + ' · ' + (PANDAS[e.pandaIdx] || PANDAS[0]).name + '</div></div>' +
               '<div class="lb-pts">' + fmtCoins(e.score).replace(' M', ' b.') + '</div>' +
@@ -629,7 +629,7 @@
         var cls = isEq ? 'bp-eq' : (isOwn ? 'bp-wear' : (state.coins >= it.price ? 'bp-buy' : 'bp-lock'));
         var txt = isEq ? 'Oblečeno' : (isOwn ? 'Obléct' : fmtCoins(it.price));
         return '<div class="item-card' + (isEq ? ' equipped' : '') + '">' +
-          '<div class="item-thumb">' + (it.img ? '<img src="' + it.img + '" loading="lazy"/>' : '<span style="font-size:12px;color:#8ea699">Bez</span>') + '</div>' +
+          '<div class="item-thumb">' + (it.img ? '<img src="' + it.img + '" loading="lazy" decoding="async"/>' : '<span style="font-size:12px;color:#8ea699">Bez</span>') + '</div>' +
           '<div class="item-name">' + it.name + '</div>' +
           '<button class="buy-pill ' + cls + '" onclick="window._pickWard(' + i + ')">' + txt + '</button></div>';
       }).join('') + '</div>';
@@ -640,7 +640,7 @@
         var cls = isEq ? 'bp-eq' : (isOwn ? 'bp-wear' : (state.coins >= p.price ? 'bp-vio' : 'bp-lock'));
         var txt = isEq ? 'Aktivní' : (isOwn ? 'Vybrat' : fmtCoins(p.price));
         return '<div class="item-card' + (isEq ? ' equipped' : '') + '">' +
-          '<div class="item-thumb tall"><img src="' + p.img + '"/></div>' +
+          '<div class="item-thumb tall"><img src="' + p.img + '" loading="lazy" decoding="async"/></div>' +
           '<div class="item-name">' + p.name + '</div>' +
           '<div class="item-bonus">Mince x' + p.mul + '</div>' +
           '<button class="buy-pill ' + cls + '" onclick="window._pickPanda(' + i + ')">' + txt + '</button></div>';
@@ -652,7 +652,7 @@
         var cls = isEq ? 'bp-eq' : (isOwn ? 'bp-wear' : (state.coins >= h.price ? 'bp-buy' : 'bp-lock'));
         var txt = isEq ? 'Bydlí tady' : (isOwn ? 'Nastěhovat' : fmtCoins(h.price));
         return '<div class="item-card' + (isEq ? ' equipped' : '') + '">' +
-          '<div class="item-thumb tall">' + (h.img ? '<img src="' + h.img + '"/>' : '<span style="color:#8ea699">Louka</span>') + '</div>' +
+          '<div class="item-thumb tall">' + (h.img ? '<img src="' + h.img + '" loading="lazy" decoding="async"/>' : '<span style="color:#8ea699">Louka</span>') + '</div>' +
           '<div class="item-name">' + h.name + '</div>' +
           '<div class="item-bonus">+' + fmtCoins(h.bonus) + ' / den</div>' +
           '<button class="buy-pill ' + cls + '" onclick="window._pickHouse(' + i + ')">' + txt + '</button></div>';
@@ -917,4 +917,26 @@
   loadState();
   renderAll();
   if (activePanel === 'leaderboard') window._triggerBuddyHug(lbBuddyId);
+
+  // Dismiss instant boot loader once first hero image is ready (or within 450ms max)
+  (function hideBoot() {
+    var loader = document.getElementById('boot-loader');
+    if (!loader) return;
+    var done = false;
+    function finish() {
+      if (done) return;
+      done = true;
+      loader.classList.add('done');
+      setTimeout(function () { if (loader.parentNode) loader.remove(); }, 300);
+    }
+    var bg = document.getElementById('scene-bg');
+    if (bg && bg.complete) requestAnimationFrame(finish);
+    else if (bg) { bg.addEventListener('load', finish, { once: true }); bg.addEventListener('error', finish, { once: true }); }
+    setTimeout(finish, 450);
+  })();
+
+  // Register offline/fast-cache Service Worker on HTTPS (GitHub Pages)
+  if ('serviceWorker' in navigator && location.protocol === 'https:') {
+    navigator.serviceWorker.register('./sw.js').catch(function () {});
+  }
 })();
