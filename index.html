@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>Moje Panda 3D | PC, Mobil &amp; Watch Fit 5</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- ==================== LEVA / HLAVNI 3D HERNI SCENA ==================== -->
+    <div class="stage-pane">
+      <img id="scene-bg" class="scene-bg" src="common/phone_bg_day.jpg" alt="" />
+
+      <!-- Horni status lista -->
+      <header class="top-hud">
+        <div class="stat-bars">
+          <div class="s-row">
+            <span id="lbl-syt" class="s-lbl">SYT</span>
+            <div class="s-track"><div id="bar-syt" class="s-fill"></div></div>
+          </div>
+          <div class="s-row">
+            <span class="s-lbl">ČIS</span>
+            <div class="s-track"><div id="bar-cis" class="s-fill"></div></div>
+          </div>
+          <div class="s-row">
+            <span class="s-lbl">RAD</span>
+            <div class="s-track"><div id="bar-rad" class="s-fill"></div></div>
+          </div>
+        </div>
+        <div class="hud-meta">
+          <div id="hud-coins" class="hud-coins">200 M</div>
+          <div id="hud-sub" class="hud-sub">L1 Mláďátko · x1</div>
+        </div>
+      </header>
+
+      <!-- Plovouci bocni tlacitka -->
+      <div class="side-left">
+        <button id="btn-day" class="side-btn btn-dark" onclick="toggleDayNight()">DEN</button>
+        <button class="side-btn btn-amber" onclick="openMiniGame()">HRÁT</button>
+        <button class="side-btn btn-violet" onclick="openPanel('pandas')">PANDY</button>
+      </div>
+      <div class="side-right">
+        <button class="side-btn btn-gold" onclick="openPanel('luxury')">LUXUS</button>
+        <button class="side-btn btn-emerald" onclick="openPanel('leaderboard')">ŽEBŘÍČEK</button>
+        <button class="side-btn btn-teal" onclick="openPanel('sync')">SYNC</button>
+      </div>
+
+      <!-- Aktivni panel myti / plovouci zprava -->
+      <div id="wash-banner" class="wash-banner hidden">
+        <div id="wash-txt" class="wash-txt">Přejížděj prstem nebo myší po pandě! (0/3)</div>
+        <div class="wash-track"><div id="wash-fill" class="wash-fill"></div></div>
+      </div>
+      <div id="toast" class="toast hidden"></div>
+
+      <!-- 3D HERNI SVET (DOMEK + PANDA + 4 VRSTVY 3D OBLECKU) -->
+      <main id="stage" class="stage">
+        <img id="house-img" class="house-img hidden" alt="3D domek" />
+
+        <div id="panda-anchor" class="panda-anchor">
+          <div class="panda-shadow"></div>
+          <img id="panda-img" class="panda-base" src="common/panda_0.png" alt="3D panda" />
+          <div id="mud-1" class="mud-dot mud-1 hidden"></div>
+          <div id="mud-2" class="mud-dot mud-2 hidden"></div>
+
+          <img id="layer-acc" class="outfit-img hidden" alt="" />
+          <img id="layer-neck" class="outfit-img hidden" alt="" />
+          <img id="layer-glasses" class="outfit-img hidden" alt="" />
+          <img id="layer-hat" class="outfit-img hidden" alt="" />
+          <img id="layer-bubbles" class="bubbles-img hidden" src="common/bubbles.png" alt="" />
+        </div>
+      </main>
+
+      <!-- Spodni 4-tlacitkovy dock -->
+      <nav class="bottom-dock">
+        <button id="dock-feed" class="dock-btn d-green" onclick="openPanel('feed')">Jídlo</button>
+        <button id="dock-wash" class="dock-btn d-blue" onclick="toggleWash()">Mýt</button>
+        <button class="dock-btn d-coral" onclick="openPanel('wardrobe')">Šatník</button>
+        <button class="dock-btn d-gold" onclick="openPanel('houses')">Domky</button>
+      </nav>
+
+      <!-- 60 FPS 3D MINIHRA: CHYTEJ BAMBUS (over stage) -->
+      <section id="minigame" class="minigame hidden">
+        <div class="mg-hud">
+          <div class="mg-hud-top">
+            <span id="mg-score" class="mg-score">+0 M</span>
+            <span id="mg-combo" class="mg-combo">x1</span>
+            <span id="mg-time" class="mg-time">28s</span>
+          </div>
+          <div class="mg-time-track"><div id="mg-time-fill" class="mg-time-fill"></div></div>
+        </div>
+        <div id="mg-pop" class="mg-pop hidden"></div>
+
+        <div id="mg-field" class="mg-field">
+          <div id="mg-pad-0" class="mg-pad p0"></div>
+          <div id="mg-pad-1" class="mg-pad p1 active"></div>
+          <div id="mg-pad-2" class="mg-pad p2"></div>
+          <div id="mg-items-layer" class="mg-items-layer"></div>
+          <img id="mg-catcher" class="mg-catcher" src="common/mg_catcher.png" alt="Panda s košíkem" />
+        </div>
+
+        <div class="mg-bottom">
+          <button class="mg-ctrl" onclick="mgMove(-1)">◀ Vlevo (A / ←)</button>
+          <button class="mg-exit" onclick="exitMiniGame()">Ukončit</button>
+          <button class="mg-ctrl" onclick="mgMove(1)">Vpravo (D / →) ▶</button>
+        </div>
+
+        <div id="mg-result" class="mg-result hidden">
+          <div class="mg-res-box">
+            <h3>Skvělá sklizeň!</h3>
+            <div id="mg-res-coins" class="mg-res-coins">+0 M</div>
+            <div id="mg-res-stat" class="mg-res-stat">Chyceno: 0 · Max x1</div>
+            <div class="mg-res-actions">
+              <button class="act-btn a-green" onclick="openMiniGame()">Hrát znovu</button>
+              <button class="act-btn a-dark" onclick="exitMiniGame()">Zpět</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== PRAVY PANEL NA PC / MODAL NA MOBILU ==================== -->
+    <aside id="panel" class="panel-pane closed">
+      <div class="desktop-nav">
+        <button class="dnav-btn" data-tab="leaderboard" onclick="openPanel('leaderboard')">Žebříček</button>
+        <button class="dnav-btn" data-tab="wardrobe" onclick="openPanel('wardrobe')">Šatník</button>
+        <button class="dnav-btn" data-tab="pandas" onclick="openPanel('pandas')">Pandy</button>
+        <button class="dnav-btn" data-tab="houses" onclick="openPanel('houses')">Domky</button>
+        <button class="dnav-btn" data-tab="feed" onclick="openPanel('feed')">Jídlo</button>
+        <button class="dnav-btn" data-tab="luxury" onclick="openPanel('luxury')">Luxus</button>
+        <button class="dnav-btn" data-tab="sync" onclick="openPanel('sync')">Sync</button>
+      </div>
+
+      <div class="panel-head">
+        <div>
+          <h2 id="panel-title" class="panel-title">Žebříček</h2>
+          <div id="panel-sub" class="panel-sub">200 M</div>
+        </div>
+        <button class="close-btn mobile-only" onclick="closePanel()">Zavřít</button>
+      </div>
+      <div id="panel-tabs" class="panel-tabs hidden"></div>
+      <div id="panel-body" class="panel-body"></div>
+    </aside>
+  </div>
+
+  <script src="catalog.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
