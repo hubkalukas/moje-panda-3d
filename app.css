@@ -266,16 +266,16 @@ html, body {
   display: flex;
   justify-content: center;
   align-items: flex-end;
-  padding-bottom: 112px;
+  padding-bottom: 108px;
   touch-action: none;
   cursor: pointer;
 }
 
 .house-img {
   position: absolute;
-  right: 8%;
-  bottom: 34%;
-  width: min(40%, 210px);
+  right: 6%;
+  bottom: 40%;
+  width: min(38%, 200px);
   height: auto;
   pointer-events: none;
   filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.32));
@@ -285,21 +285,21 @@ html, body {
   position: relative;
   width: 156px;
   height: 156px;
-  transform: scale(1.62);
+  transform: scale(2.05);
   transform-origin: center bottom;
   transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
   animation: breathe 3.4s ease-in-out infinite;
 }
-.panda-anchor.bounce { animation: none; transform: scale(1.62) translateY(-14px); }
+.panda-anchor.bounce { animation: none; transform: scale(2.05) translateY(-12px); }
 
 /* Animace krmeni - nadšené chroupání + skákání */
 .panda-anchor.eating {
   animation: pandaChomp 0.36s ease-in-out 4;
 }
 @keyframes pandaChomp {
-  0%, 100% { transform: scale(1.62, 1.62) translateY(0px); }
-  45% { transform: scale(1.72, 1.52) translateY(2px); }
-  75% { transform: scale(1.56, 1.70) translateY(-10px); }
+  0%, 100% { transform: scale(2.05, 2.05) translateY(0px); }
+  45% { transform: scale(2.16, 1.94) translateY(2px); }
+  75% { transform: scale(1.98, 2.14) translateY(-10px); }
 }
 
 /* Stav smrti pandy (duch + svatozar) */
@@ -308,8 +308,8 @@ html, body {
   filter: grayscale(0.88) brightness(1.12) opacity(0.76);
 }
 @keyframes ghostFloat {
-  0%, 100% { transform: scale(1.62) translateY(-6px); }
-  50% { transform: scale(1.62) translateY(-16px); }
+  0%, 100% { transform: scale(2.05) translateY(-6px); }
+  50% { transform: scale(2.05) translateY(-15px); }
 }
 .dead-halo {
   position: absolute;
@@ -434,8 +434,8 @@ html, body {
 .bp-rb { background: linear-gradient(135deg, #c92a58, #7b1fa2); }
 
 @keyframes breathe {
-  0%, 100% { transform: scale(1.62) translateY(0px); }
-  50% { transform: scale(1.64) translateY(-2px); }
+  0%, 100% { transform: scale(2.05) translateY(0px); }
+  50% { transform: scale(2.08) translateY(-2px); }
 }
 
 .panda-shadow {

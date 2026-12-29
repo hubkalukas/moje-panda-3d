@@ -51,7 +51,11 @@
     { id: 2, name: 'Křišťálové lázně', desc: 'Mytí pandy přináší velké mince', prices: [1500, 7500, 30000, 110000, 320000], eff: '+60 % bonus z mytí' },
     { id: 3, name: 'Zahrada hojnosti', desc: 'Vyšší odměny v 3D minihře', prices: [4000, 18000, 70000, 220000, 520000], eff: '+50 % v Chytej bambus' },
     { id: 4, name: 'Diamantový trezor', desc: 'Každé pohlazení sype zlato', prices: [12000, 48000, 160000, 420000, 780000], eff: '+120 % za pohlazení' },
-    { id: 5, name: 'Císařský poklad', desc: 'Ultimátní královský násobič', prices: [50000, 150000, 350000, 650000, 1000000], eff: '+100 % ke všem mincím!' }
+    { id: 5, name: 'Císařský poklad', desc: 'Královský násobič všech mincí', prices: [50000, 150000, 350000, 650000, 1000000], eff: '+100 % ke všem mincím!' },
+    { id: 6, name: 'Zlatá panda banka', desc: 'Tiskne zlaté bambusové cihly', prices: [250000, 1000000, 4000000, 15000000, 50000000], eff: '+150 % ke všem mincím!' },
+    { id: 7, name: 'Kosmický důl', desc: 'Těží drahokamy na oběžné dráze', prices: [1500000, 6000000, 20000000, 60000000, 150000000], eff: '+250 % ke všem mincím!' },
+    { id: 8, name: 'Kvantová mincovna', desc: 'Násobí bohatství rychlostí světla', prices: [10000000, 35000000, 100000000, 250000000, 500000000], eff: '+400 % ke všem mincím!' },
+    { id: 9, name: 'Galaktické impérium', desc: 'Nejvyšší luxus pro miliardové Rebirthy', prices: [50000000, 150000000, 400000000, 900000000, 2000000000], eff: '+800 % ke všem mincím!' }
   ];
 
   var DEFAULT_RIVALS = [
@@ -138,7 +142,7 @@
     ownedAccs: defOwned(CAT.ACCS.length),
     ownedHouses: defOwned(HOUSES.length),
     ownedPandas: defOwned(PANDAS.length),
-    lux: [0, 0, 0, 0, 0, 0],
+    lux: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     rebirths: 0,
     rebirthPts: 0,
     isDead: false,
@@ -164,6 +168,8 @@
     } catch (e) {}
     if (!Array.isArray(state.friends)) state.friends = [];
     while (state.ownedPandas.length < PANDAS.length) state.ownedPandas.push(false);
+    if (!Array.isArray(state.lux)) state.lux = [];
+    while (state.lux.length < LUXURY.length) state.lux.push(0);
     if (typeof state.rebirths !== 'number') state.rebirths = 0;
     if (typeof state.rebirthPts !== 'number') state.rebirthPts = 0;
     if (typeof state.deathCount !== 'number') state.deathCount = 0;
@@ -185,7 +191,13 @@
   function getMul() {
     var p = PANDAS[state.pandaIdx] || PANDAS[0];
     var rbMul = 1 + (state.rebirths || 0) * 2;
-    return p.mul * rbMul * (1 + state.lux[0] * 0.30) * (1 + state.lux[5] * 1.0);
+    return p.mul * rbMul *
+      (1 + (state.lux[0] || 0) * 0.30) *
+      (1 + (state.lux[5] || 0) * 1.0) *
+      (1 + (state.lux[6] || 0) * 1.5) *
+      (1 + (state.lux[7] || 0) * 2.5) *
+      (1 + (state.lux[8] || 0) * 4.0) *
+      (1 + (state.lux[9] || 0) * 8.0);
   }
   function getHappyDrainMul() {
     return (state.isDead ? 3.0 : 1.0) + Math.min(4, state.deathCount || 0) * 0.75;
@@ -762,7 +774,7 @@
           '<button class="buy-pill ' + cls + '" onclick="window._pickHouse(' + i + ')">' + txt + '</button></div>';
       }).join('') + '</div>';
     } else if (activePanel === 'luxury') {
-      titleEl.textContent = 'Luxusní vylepšení (až 1M)';
+      titleEl.textContent = 'Luxusní vylepšení (10 úrovní až 2B)';
       bodyEl.innerHTML = '<div class="stack-list">' + LUXURY.map(function (u, i) {
         var lv = state.lux[i] || 0, isMax = lv >= 5, price = isMax ? 0 : u.prices[lv];
         var cls = isMax ? 'bp-eq' : (state.coins >= price ? 'bp-buy' : 'bp-lock');
@@ -897,7 +909,7 @@
     state.ownedNecks = defOwned(CAT.NECKS.length);
     state.ownedAccs = defOwned(CAT.ACCS.length);
     state.ownedHouses = defOwned(HOUSES.length);
-    state.lux = [0, 0, 0, 0, 0, 0];
+    state.lux = [0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
     state.hunger = 100; state.clean = 100; state.happy = 100;
     state.isDead = false; state.starveTicks = 0;
     persist(); vib(true); bouncePanda(); renderAll();
