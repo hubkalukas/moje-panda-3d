@@ -46,6 +46,7 @@
         <button id="btn-day" class="side-btn btn-dark" onclick="toggleDayNight()">DEN</button>
         <button class="side-btn btn-amber" onclick="openMiniGame()">HRÁT</button>
         <button class="side-btn btn-violet" onclick="openPanel('pandas')">PANDY</button>
+        <button class="side-btn btn-crimson" onclick="openPanel('rebirth')">REBIRTH</button>
       </div>
       <div class="side-right">
         <button class="side-btn btn-gold" onclick="openPanel('luxury')">LUXUS</button>
@@ -53,19 +54,25 @@
         <button class="side-btn btn-teal" onclick="openPanel('sync')">SYNC</button>
       </div>
 
-      <!-- Aktivni panel myti / plovouci zprava -->
+      <!-- Aktivni panel myti / smrt pandy / plovouci zprava -->
       <div id="wash-banner" class="wash-banner hidden">
         <div id="wash-txt" class="wash-txt">Přejížděj prstem nebo myší po pandě! (0/3)</div>
         <div class="wash-track"><div id="wash-fill" class="wash-fill"></div></div>
       </div>
+      <div id="dead-banner" class="dead-banner hidden">
+        <div class="dead-title">Panda zemřela hlady!</div>
+        <div class="dead-sub">Radost teď ubývá mnohem rychleji. Oživ ji!</div>
+        <button class="revive-btn" onclick="revivePanda()">Oživit pandu</button>
+      </div>
       <div id="toast" class="toast hidden"></div>
 
-      <!-- 3D HERNI SVET (DOMEK + PANDA + 4 VRSTVY 3D OBLECKU) -->
+      <!-- 3D HERNI SVET (DOMEK + PANDA + 4 VRSTVY 3D OBLECKU + ANIMACE KRMENI) -->
       <main id="stage" class="stage">
         <img id="house-img" class="house-img hidden" alt="3D domek" />
 
         <div id="panda-anchor" class="panda-anchor">
           <div class="panda-shadow"></div>
+          <div id="dead-halo" class="dead-halo hidden"></div>
           <img id="panda-img" class="panda-base" src="common/panda_0.png" alt="3D panda" />
           <div id="mud-1" class="mud-dot mud-1 hidden"></div>
           <div id="mud-2" class="mud-dot mud-2 hidden"></div>
@@ -75,6 +82,15 @@
           <img id="layer-glasses" class="outfit-img hidden" alt="" />
           <img id="layer-hat" class="outfit-img hidden" alt="" />
           <img id="layer-bubbles" class="bubbles-img hidden" src="common/bubbles.png" alt="" />
+
+          <!-- Animace krmeni (letici jidlo + drobky + srdicka) -->
+          <div id="feed-fx" class="feed-fx hidden">
+            <img id="feed-food-img" class="feed-food-img" src="common/mg_bamboo.png" alt="" />
+            <span class="feed-crumb c1">✦</span>
+            <span class="feed-crumb c2">♥</span>
+            <span class="feed-crumb c3">✦</span>
+            <span id="feed-pop-lbl" class="feed-pop-lbl">Mňam!</span>
+          </div>
         </div>
       </main>
 
@@ -132,6 +148,7 @@
         <button class="dnav-btn" data-tab="leaderboard" onclick="openPanel('leaderboard')">Žebříček</button>
         <button class="dnav-btn" data-tab="wardrobe" onclick="openPanel('wardrobe')">Šatník</button>
         <button class="dnav-btn" data-tab="pandas" onclick="openPanel('pandas')">Pandy</button>
+        <button class="dnav-btn" data-tab="rebirth" onclick="openPanel('rebirth')">Rebirth</button>
         <button class="dnav-btn" data-tab="houses" onclick="openPanel('houses')">Domky</button>
         <button class="dnav-btn" data-tab="feed" onclick="openPanel('feed')">Jídlo</button>
         <button class="dnav-btn" data-tab="luxury" onclick="openPanel('luxury')">Luxus</button>

@@ -3,15 +3,15 @@
   var CAT = window.PANDA_CATALOG;
 
   var FOODS = [
-    { id: 0, name: 'Čerstvý bambus', desc: '+28 % sytost · +10 M odměna', cost: 0, hunger: 28, happy: 10, rewardCoins: 10, xp: 14, bg: '#2f854d' },
-    { id: 1, name: 'Rýžová kulička', desc: '+44 % sytost · +18 % radost', cost: 25, hunger: 44, happy: 18, rewardCoins: 0, xp: 24, bg: '#c9782c' },
-    { id: 2, name: 'Sladké jablko', desc: '+55 % sytost · +30 % radost', cost: 60, hunger: 55, happy: 30, rewardCoins: 0, xp: 36, bg: '#c94444' },
-    { id: 3, name: 'Medový dortík', desc: '+75 % sytost · +45 % radost', cost: 180, hunger: 75, happy: 45, rewardCoins: 0, xp: 60, bg: '#c9881e' },
-    { id: 4, name: 'Zlatý ramen', desc: '+100 % sytost · +70 % radost', cost: 1200, hunger: 100, happy: 70, rewardCoins: 0, xp: 140, bg: '#8a3fb8' },
-    { id: 5, name: 'Císařská hostina', desc: '100 % VŠE · +450 XP', cost: 12000, hunger: 100, happy: 100, rewardCoins: 0, xp: 450, bg: '#b87e14' }
+    { id: 0, name: 'Čerstvý bambus', desc: '+28 % sytost · +10 M odměna', cost: 0, hunger: 28, happy: 10, rewardCoins: 10, xp: 14, bg: '#2f854d', img: 'common/mg_bamboo.png' },
+    { id: 1, name: 'Rýžová kulička', desc: '+44 % sytost · +18 % radost', cost: 25, hunger: 44, happy: 18, rewardCoins: 0, xp: 24, bg: '#c9782c', img: 'common/mg_bamboo.png' },
+    { id: 2, name: 'Sladké jablko', desc: '+55 % sytost · +30 % radost', cost: 60, hunger: 55, happy: 30, rewardCoins: 0, xp: 36, bg: '#c94444', img: 'common/mg_peach.png' },
+    { id: 3, name: 'Medový dortík', desc: '+75 % sytost · +45 % radost', cost: 180, hunger: 75, happy: 45, rewardCoins: 0, xp: 60, bg: '#c9881e', img: 'common/mg_peach.png' },
+    { id: 4, name: 'Zlatý ramen', desc: '+100 % sytost · +70 % radost', cost: 1200, hunger: 100, happy: 70, rewardCoins: 0, xp: 140, bg: '#8a3fb8', img: 'common/mg_star.png' },
+    { id: 5, name: 'Císařská hostina', desc: '100 % VŠE · +450 XP', cost: 12000, hunger: 100, happy: 100, rewardCoins: 0, xp: 450, bg: '#b87e14', img: 'common/mg_star.png' }
   ];
 
-  // Matching fur arm colors for each of the 12 3D Pandas so their shoulder-hug arms blend seamlessly!
+  // 16 3D Pandas (12 coin pandas + 4 exclusive Rebirth pandas!)
   var PANDAS = [
     { id: 0, name: 'Klasická panda', price: 0, mul: 1.0, img: 'common/panda_0.png', arm: '#242222' },
     { id: 1, name: 'Červená panda', price: 500, mul: 1.5, img: 'common/panda_1.png', arm: '#963417' },
@@ -24,7 +24,11 @@
     { id: 8, name: 'Kyber panda', price: 280000, mul: 8.0, img: 'common/panda_8.png', arm: '#182c4a' },
     { id: 9, name: 'Galaktická panda', price: 500000, mul: 10.0, img: 'common/panda_9.png', arm: '#321f6e' },
     { id: 10, name: 'Diamantová panda', price: 750000, mul: 12.5, img: 'common/panda_10.png', arm: '#3392b8' },
-    { id: 11, name: 'Císařská zlatá', price: 1000000, mul: 16.0, img: 'common/panda_11.png', arm: '#b8760e' }
+    { id: 11, name: 'Císařská zlatá', price: 1000000, mul: 16.0, img: 'common/panda_11.png', arm: '#b8760e' },
+    { id: 12, name: 'Fénixová panda', price: 0, rbCost: 1, mul: 35.0, img: 'common/panda_12.png', arm: '#9c2214' },
+    { id: 13, name: 'Časoprostorová', price: 0, rbCost: 2, mul: 80.0, img: 'common/panda_13.png', arm: '#0e7a68' },
+    { id: 14, name: 'Plazmový titán', price: 0, rbCost: 3, mul: 180.0, img: 'common/panda_14.png', arm: '#7b1fa2' },
+    { id: 15, name: 'Vesmírný Bůh', price: 0, rbCost: 5, mul: 500.0, img: 'common/panda_15.png', arm: '#b88b1e' }
   ];
 
   var HOUSES = [
@@ -70,9 +74,14 @@
     return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
   }
   function fmtCoins(n) {
+    if (n >= 1000000000000) return (Math.floor(n / 10000000000) / 100) + 'T M';
+    if (n >= 1000000000) return (Math.floor(n / 10000000) / 100) + 'B M';
     if (n >= 1000000) return (Math.floor(n / 10000) / 100) + 'M M';
     if (n >= 10000) return (Math.floor(n / 100) / 10) + 'k M';
-    return n + ' M';
+    return Math.floor(n) + ' M';
+  }
+  function getRebirthCost(rb) {
+    return 500000000 * Math.pow(2, rb || 0);
   }
   function defOwned(len) { var a = [true]; for (var i = 1; i < len; i++) a.push(false); return a; }
   function arrToHex(arr) { var m = 0; for (var i = 0; i < arr.length; i++) if (arr[i]) m |= (1 << i); return (m >>> 0).toString(16); }
@@ -130,12 +139,17 @@
     ownedHouses: defOwned(HOUSES.length),
     ownedPandas: defOwned(PANDAS.length),
     lux: [0, 0, 0, 0, 0, 0],
+    rebirths: 0,
+    rebirthPts: 0,
+    isDead: false,
+    deathCount: 0,
+    starveTicks: 0,
     syncSeq: 1,
     lastQrSig: '',
     friends: []
   };
 
-  var washMode = false, washScrubs = 0, petCooldown = 0;
+  var washMode = false, washScrubs = 0, petCooldown = 0, feedFxTimer = null;
   var activePanel = window.innerWidth >= 900 ? 'leaderboard' : null;
   var wardTab = 0;
   var lbBuddyId = 'r1';
@@ -149,6 +163,11 @@
       if (raw) Object.assign(state, JSON.parse(raw));
     } catch (e) {}
     if (!Array.isArray(state.friends)) state.friends = [];
+    while (state.ownedPandas.length < PANDAS.length) state.ownedPandas.push(false);
+    if (typeof state.rebirths !== 'number') state.rebirths = 0;
+    if (typeof state.rebirthPts !== 'number') state.rebirthPts = 0;
+    if (typeof state.deathCount !== 'number') state.deathCount = 0;
+    if (typeof state.starveTicks !== 'number') state.starveTicks = 0;
     applyDecay();
   }
 
@@ -165,14 +184,18 @@
 
   function getMul() {
     var p = PANDAS[state.pandaIdx] || PANDAS[0];
-    return p.mul * (1 + state.lux[0] * 0.30) * (1 + state.lux[5] * 1.0);
+    var rbMul = 1 + (state.rebirths || 0) * 2;
+    return p.mul * rbMul * (1 + state.lux[0] * 0.30) * (1 + state.lux[5] * 1.0);
+  }
+  function getHappyDrainMul() {
+    return (state.isDead ? 3.0 : 1.0) + Math.min(4, state.deathCount || 0) * 0.75;
   }
   function calcLevel(xp) { return clamp(1 + Math.floor(xp / XP_PER_LEVEL), 1, MAX_LEVEL); }
   function calcMyScore() {
     var ownedScore = countOwned(state.ownedPandas) * 8000 + countOwned(state.ownedHouses) * 5000 +
       (countOwned(state.ownedHats) + countOwned(state.ownedGlasses) + countOwned(state.ownedNecks) + countOwned(state.ownedAccs)) * 600;
     var luxScore = state.lux.reduce(function (a, b) { return a + b; }, 0) * 12000;
-    return state.coins + calcLevel(state.xp) * 500 + ownedScore + luxScore;
+    return state.coins + calcLevel(state.xp) * 500 + ownedScore + luxScore + (state.rebirths || 0) * 50000000;
   }
 
   function addXp(amt) {
@@ -191,9 +214,14 @@
     var now = Date.now();
     var hrs = Math.min(48, (now - (state.lastTs || now)) / 3600000);
     if (hrs > 0.015) {
-      state.hunger = clamp(Math.round(state.hunger - hrs * 14.0), 0, 100);
+      var rawHunger = state.hunger - hrs * 14.0;
+      if (rawHunger <= -25 && !state.isDead) {
+        state.isDead = true;
+        state.deathCount = (state.deathCount || 0) + 1;
+      }
+      state.hunger = clamp(Math.round(rawHunger), 0, 100);
       state.clean = clamp(Math.round(state.clean - hrs * 8.0), 5, 100);
-      state.happy = clamp(Math.round(state.happy - hrs * 5.0), 10, 100);
+      state.happy = clamp(Math.round(state.happy - hrs * 5.0 * getHappyDrainMul()), 0, 100);
     }
     var td = todayStr();
     if (state.lastDay !== td) {
@@ -203,6 +231,8 @@
       state.streak = (state.fedToday || state.washedToday) ? (state.streak + 1) : 1;
       state.lastDay = td; state.fedToday = false; state.washedToday = false;
       showToast('Nový den! Domek +' + fmtCoins(bonus), '#2f854d');
+    } else if (state.isDead) {
+      showToast('Panda zemřela hlady! Oživ ji!', '#c94444');
     } else if (state.hunger < 45) {
       showToast('Mám hlad! Nakrm mě!', '#d9483b');
     }
@@ -383,7 +413,16 @@
     var lvl = calcLevel(state.xp);
     var title = TITLES[clamp(Math.floor((lvl - 1) / 3), 0, TITLES.length - 1)];
     document.getElementById('hud-coins').textContent = fmtCoins(state.coins);
-    document.getElementById('hud-sub').textContent = 'L' + lvl + ' ' + title + ' · x' + (Math.round(getMul() * 10) / 10);
+    var rbTag = state.rebirths > 0 ? (' · RB ' + state.rebirths) : '';
+    var deadTag = state.deathCount > 0 ? (' · Radost x' + (Math.round(getHappyDrainMul() * 10) / 10) + '↓') : '';
+    document.getElementById('hud-sub').textContent = 'L' + lvl + ' ' + title + ' · x' + (Math.round(getMul() * 10) / 10) + rbTag + deadTag;
+
+    var anchor = document.getElementById('panda-anchor');
+    anchor.classList.toggle('dead', !!state.isDead);
+    var halo = document.getElementById('dead-halo');
+    if (halo) halo.classList.toggle('hidden', !state.isDead);
+    var deadBan = document.getElementById('dead-banner');
+    if (deadBan) deadBan.classList.toggle('hidden', !state.isDead);
 
     var syt = document.getElementById('bar-syt');
     syt.style.width = Math.max(5, state.hunger) + '%';
@@ -461,7 +500,39 @@
     } else { persist(); renderAll(); }
   }
 
+  window.revivePanda = function () {
+    if (!state.isDead) return;
+    state.isDead = false;
+    state.starveTicks = 0;
+    state.hunger = 75;
+    state.clean = 80;
+    state.happy = 65;
+    vib(true); persist(); renderAll(); bouncePanda();
+    showToast('Panda oživena! Radost ale ubývá rychleji (' + (Math.round(getHappyDrainMul() * 10) / 10) + 'x).', '#2c7fb8');
+  };
+
+  function playFeedAnimation(food) {
+    var anchor = document.getElementById('panda-anchor');
+    var fx = document.getElementById('feed-fx');
+    var img = document.getElementById('feed-food-img');
+    var lbl = document.getElementById('feed-pop-lbl');
+    if (!anchor || !fx) return;
+    if (img) img.src = food.img || 'common/mg_bamboo.png';
+    if (lbl) lbl.textContent = 'Mňam! +' + food.hunger + ' %';
+    anchor.classList.remove('eating');
+    fx.classList.add('hidden');
+    void anchor.offsetWidth;
+    anchor.classList.add('eating');
+    fx.classList.remove('hidden');
+    clearTimeout(feedFxTimer);
+    feedFxTimer = setTimeout(function () {
+      anchor.classList.remove('eating');
+      fx.classList.add('hidden');
+    }, 1450);
+  }
+
   function petPanda() {
+    if (state.isDead) { showToast('Panda zemřela! Nejdřív ji oživ.', '#c94444'); return; }
     bouncePanda(); vib(false);
     state.happy = clamp(state.happy + 8, 0, 100);
     var lm = '', gain = 0;
@@ -634,17 +705,50 @@
           '<button class="buy-pill ' + cls + '" onclick="window._pickWard(' + i + ')">' + txt + '</button></div>';
       }).join('') + '</div>';
     } else if (activePanel === 'pandas') {
-      titleEl.textContent = 'Pandy (12 3D druhů)';
+      titleEl.textContent = 'Pandy (16 3D druhů)';
       bodyEl.innerHTML = '<div class="grid-2">' + PANDAS.map(function (p, i) {
         var isEq = state.pandaIdx === i, isOwn = state.ownedPandas[i];
-        var cls = isEq ? 'bp-eq' : (isOwn ? 'bp-wear' : (state.coins >= p.price ? 'bp-vio' : 'bp-lock'));
-        var txt = isEq ? 'Aktivní' : (isOwn ? 'Vybrat' : fmtCoins(p.price));
+        var isRb = !!p.rbCost;
+        var canBuy = isRb ? ((state.rebirthPts || 0) >= p.rbCost) : (state.coins >= p.price);
+        var cls = isEq ? 'bp-eq' : (isOwn ? 'bp-wear' : (canBuy ? (isRb ? 'bp-rb' : 'bp-vio') : 'bp-lock'));
+        var txt = isEq ? 'Aktivní' : (isOwn ? 'Vybrat' : (isRb ? (p.rbCost + ' RB') : fmtCoins(p.price)));
         return '<div class="item-card' + (isEq ? ' equipped' : '') + '">' +
           '<div class="item-thumb tall"><img src="' + p.img + '" loading="lazy" decoding="async"/></div>' +
-          '<div class="item-name">' + p.name + '</div>' +
+          '<div class="item-name">' + p.name + (isRb ? ' ★' : '') + '</div>' +
           '<div class="item-bonus">Mince x' + p.mul + '</div>' +
           '<button class="buy-pill ' + cls + '" onclick="window._pickPanda(' + i + ')">' + txt + '</button></div>';
       }).join('') + '</div>';
+    } else if (activePanel === 'rebirth') {
+      var rbCost = getRebirthCost(state.rebirths || 0);
+      var canRb = state.coins >= rbCost;
+      var rbPandas = PANDAS.filter(function (p) { return !!p.rbCost; });
+      titleEl.textContent = 'Rebirth (Znovuzrození)';
+      subEl.textContent = 'Rebirth body: ' + (state.rebirthPts || 0) + ' RB · Celkem: ' + (state.rebirths || 0);
+      bodyEl.innerHTML =
+        '<div class="rebirth-hero">' +
+          '<h3>Rebirth #' + ((state.rebirths || 0) + 1) + '</h3>' +
+          '<p style="margin:0;font-size:12px;color:#d6c9e0;line-height:1.4">Sebere všechny mince, oblečky, domky i <strong>veškerý Luxus</strong>, ale <strong>všechny tvé Pandy zůstanou</strong>! Získáš +1 RB bod na legendární Rebirth pandy a trvalý bonus +200 % mincí.</p>' +
+          '<div class="rebirth-stats">' +
+            '<div class="rb-stat"><b>' + (state.rebirthPts || 0) + ' RB</b><span>Volné Rebirth body</span></div>' +
+            '<div class="rb-stat"><b>x' + (1 + (state.rebirths || 0) * 2) + '</b><span>Trvalý Rebirth bonus</span></div>' +
+          '</div>' +
+          '<div class="rb-cost-box">Cena: ' + fmtCoins(rbCost) + '</div>' +
+          '<button class="act-btn ' + (canRb ? 'bp-rb' : 'bp-lock') + '" onclick="window._doRebirth()">' +
+            (canRb ? 'PROVÉST REBIRTH (+1 RB)' : ('Chybí ' + fmtCoins(Math.max(0, rbCost - state.coins)))) +
+          '</button>' +
+          '<div style="margin-top:8px;font-size:11px;color:#a8b8b0">1. = 500M · 2. = 1B · 3. = 2B · 4. = 4B ...</div>' +
+        '</div>' +
+        '<div class="grid-2">' + rbPandas.map(function (p) {
+          var isEq = state.pandaIdx === p.id, isOwn = state.ownedPandas[p.id];
+          var canBuy = (state.rebirthPts || 0) >= p.rbCost;
+          var cls = isEq ? 'bp-eq' : (isOwn ? 'bp-wear' : (canBuy ? 'bp-rb' : 'bp-lock'));
+          var txt = isEq ? 'Aktivní' : (isOwn ? 'Vybrat' : ('Koupit ' + p.rbCost + ' RB'));
+          return '<div class="item-card' + (isEq ? ' equipped' : '') + '">' +
+            '<div class="item-thumb tall"><img src="' + p.img + '" loading="lazy" decoding="async"/></div>' +
+            '<div class="item-name">' + p.name + '</div>' +
+            '<div class="item-bonus">Mince x' + p.mul + '</div>' +
+            '<button class="buy-pill ' + cls + '" onclick="window._pickPanda(' + p.id + ')">' + txt + '</button></div>';
+        }).join('') + '</div>';
     } else if (activePanel === 'houses') {
       titleEl.textContent = '3D Domečky (10 staveb)';
       bodyEl.innerHTML = '<div class="grid-2">' + HOUSES.map(function (h, i) {
@@ -736,17 +840,20 @@
   };
 
   window._buyFood = function (id) {
+    if (state.isDead) { showToast('Panda zemřela! Nejdřív klikni na Oživit.', '#c94444'); return; }
     var f = FOODS[id];
     if (state.coins < f.cost) { vib(false); showToast('Chybí mince: ' + fmtCoins(f.cost), '#c94444'); return; }
     state.coins -= f.cost;
     var chef = 1 + state.lux[1] * 0.4, daily = !state.fedToday ? 25 : 0;
     state.fedToday = true;
+    state.starveTicks = 0;
     var gain = Math.round((f.rewardCoins + daily) * getMul() * chef);
     state.coins += gain;
     state.hunger = clamp(state.hunger + f.hunger, 0, 100);
     state.happy = clamp(state.happy + f.happy, 0, 100);
     var lm = addXp(Math.round(f.xp * chef));
-    persist(); closePanel(); bouncePanda(); vib(false); renderAll();
+    persist(); closePanel(); vib(false); renderAll();
+    playFeedAnimation(f);
     showToast(lm || (gain > 0 ? ('Mňam! +' + fmtCoins(gain)) : ('Mňam! ' + f.name)), f.bg);
   };
   window._pickWard = function (idx) {
@@ -764,11 +871,37 @@
   window._pickPanda = function (idx) {
     var p = PANDAS[idx];
     if (!state.ownedPandas[idx]) {
-      if (state.coins < p.price) { vib(false); return; }
-      state.coins -= p.price; state.ownedPandas[idx] = true; state.happy = 100; addXp(90); vib(true);
+      if (p.rbCost) {
+        if ((state.rebirthPts || 0) < p.rbCost) { vib(false); showToast('Potřebuješ ' + p.rbCost + ' RB!', '#c92a58'); return; }
+        state.rebirthPts -= p.rbCost;
+      } else {
+        if (state.coins < p.price) { vib(false); return; }
+        state.coins -= p.price;
+      }
+      state.ownedPandas[idx] = true; state.happy = 100; addXp(90); vib(true);
     } else vib(false);
     state.pandaIdx = idx; persist(); closePanel(); bouncePanda(); renderAll();
-    showToast('Nová panda: ' + p.name + '!', '#7b3fb5');
+    showToast('Nová panda: ' + p.name + '!', p.rbCost ? '#c92a58' : '#7b3fb5');
+  };
+  window._doRebirth = function () {
+    var cost = getRebirthCost(state.rebirths || 0);
+    if (state.coins < cost) { vib(false); showToast('Potřebuješ ' + fmtCoins(cost) + '!', '#c94444'); return; }
+    state.rebirths = (state.rebirths || 0) + 1;
+    state.rebirthPts = (state.rebirthPts || 0) + 1;
+    // Reset EVERYTHING (coins, XP, outfits, houses, ALL Luxury) EXCEPT Pandas!
+    state.coins = 200;
+    state.xp = 0;
+    state.hatIdx = 0; state.glassesIdx = 0; state.neckIdx = 0; state.accIdx = 0; state.houseIdx = 0;
+    state.ownedHats = defOwned(CAT.HATS.length);
+    state.ownedGlasses = defOwned(CAT.GLASSES.length);
+    state.ownedNecks = defOwned(CAT.NECKS.length);
+    state.ownedAccs = defOwned(CAT.ACCS.length);
+    state.ownedHouses = defOwned(HOUSES.length);
+    state.lux = [0, 0, 0, 0, 0, 0];
+    state.hunger = 100; state.clean = 100; state.happy = 100;
+    state.isDead = false; state.starveTicks = 0;
+    persist(); vib(true); bouncePanda(); renderAll();
+    showToast('REBIRTH #' + state.rebirths + '! +1 RB bod a bonus x' + (1 + state.rebirths * 2) + '!', '#c92a58');
   };
   window._pickHouse = function (idx) {
     var h = HOUSES[idx];
@@ -906,10 +1039,31 @@
 
   setInterval(function () {
     if (petCooldown > 0) petCooldown--;
+    var hDrain = Math.max(1, Math.round(getHappyDrainMul()));
+    if (state.isDead) {
+      state.happy = clamp(state.happy - hDrain, 0, 100);
+      persist(); renderAll();
+      return;
+    }
     if (state.hunger > 0) {
       state.hunger = clamp(state.hunger - 1, 0, 100);
-      if (state.hunger < 35 && state.happy > 15) state.happy = clamp(state.happy - 1, 10, 100);
+      state.starveTicks = 0;
+      if (state.hunger < 35 || state.deathCount > 0) {
+        state.happy = clamp(state.happy - (state.hunger < 35 ? hDrain : Math.max(1, Math.floor(hDrain / 2))), 0, 100);
+      }
       if (!mgRun && (state.hunger === 40 || state.hunger === 20)) showToast('Kručí mi v bříšku! Dej jídlo!', '#d9483b');
+      persist(); renderAll();
+    } else {
+      state.starveTicks = (state.starveTicks || 0) + 1;
+      state.happy = clamp(state.happy - hDrain, 0, 100);
+      if (state.starveTicks >= 3) {
+        state.isDead = true;
+        state.deathCount = (state.deathCount || 0) + 1;
+        vib(true);
+        showToast('Panda zemřela hlady! Radost ubývá rychleji!', '#c94444');
+      } else if (!mgRun) {
+        showToast('UMÍRÁM HLADY! Rychle mě nakrm!', '#c94444');
+      }
       persist(); renderAll();
     }
   }, 18000);

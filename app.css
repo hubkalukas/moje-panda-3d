@@ -133,9 +133,9 @@ html, body {
   }
   .desktop-nav {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 5px;
-    padding: 10px 12px;
+    padding: 8px 12px;
     background: #14211b;
     border-bottom: 1px solid #24382f;
   }
@@ -218,6 +218,7 @@ html, body {
 .btn-dark { background: rgba(18, 30, 25, 0.88); border: 1px solid rgba(255, 255, 255, 0.22); }
 .btn-amber { background: #d9821f; }
 .btn-violet { background: #7b3fb5; }
+.btn-crimson { background: linear-gradient(135deg, #c92a58, #7b1fa2); border: 1px solid rgba(255, 200, 120, 0.45); }
 .btn-gold { background: #b87e14; }
 .btn-emerald { background: #227a52; }
 .btn-teal { background: #1d7a8c; }
@@ -290,6 +291,147 @@ html, body {
   animation: breathe 3.4s ease-in-out infinite;
 }
 .panda-anchor.bounce { animation: none; transform: scale(1.62) translateY(-14px); }
+
+/* Animace krmeni - nadšené chroupání + skákání */
+.panda-anchor.eating {
+  animation: pandaChomp 0.36s ease-in-out 4;
+}
+@keyframes pandaChomp {
+  0%, 100% { transform: scale(1.62, 1.62) translateY(0px); }
+  45% { transform: scale(1.72, 1.52) translateY(2px); }
+  75% { transform: scale(1.56, 1.70) translateY(-10px); }
+}
+
+/* Stav smrti pandy (duch + svatozar) */
+.panda-anchor.dead {
+  animation: ghostFloat 2.6s ease-in-out infinite;
+  filter: grayscale(0.88) brightness(1.12) opacity(0.76);
+}
+@keyframes ghostFloat {
+  0%, 100% { transform: scale(1.62) translateY(-6px); }
+  50% { transform: scale(1.62) translateY(-16px); }
+}
+.dead-halo {
+  position: absolute;
+  left: 52px;
+  top: -12px;
+  width: 52px;
+  height: 14px;
+  border-radius: 50%;
+  border: 3px solid #ffe885;
+  box-shadow: 0 0 12px rgba(255, 232, 133, 0.9);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.dead-banner {
+  position: absolute;
+  top: 98px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(280px, 66%);
+  z-index: 26;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: rgba(58, 16, 24, 0.94);
+  border: 1.5px solid #ff7b7b;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+.dead-title { font-size: 15px; font-weight: 900; color: #ff9c9c; margin-bottom: 3px; }
+.dead-sub { font-size: 12px; color: #f2d3d3; margin-bottom: 9px; line-height: 1.3; }
+.revive-btn {
+  border: none; border-radius: 99px; padding: 8px 18px;
+  font-size: 13px; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, #2f9c5a, #1d7a8c); cursor: pointer;
+}
+
+/* Efekty animace krmeni na pande */
+.feed-fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 25;
+}
+.feed-food-img {
+  position: absolute;
+  left: 54px;
+  top: 54px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  animation: feedFlyIn 1.35s ease-in-out forwards;
+}
+@keyframes feedFlyIn {
+  0%   { transform: translate(62px, 34px) scale(1.2) rotate(20deg); opacity: 0; }
+  20%  { transform: translate(12px, 8px) scale(1.05) rotate(-8deg); opacity: 1; }
+  45%  { transform: translate(0px, 2px) scale(0.85) rotate(8deg); opacity: 1; }
+  70%  { transform: translate(0px, 4px) scale(0.55) rotate(-10deg); opacity: 0.9; }
+  100% { transform: translate(0px, 6px) scale(0.1) rotate(0deg); opacity: 0; }
+}
+.feed-crumb {
+  position: absolute;
+  font-size: 15px;
+  font-weight: 900;
+  color: #ffd15c;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+  animation: crumbBurst 1.3s ease-out forwards;
+}
+.feed-crumb.c1 { left: 46px; top: 56px; color: #7dff9e; --tx: -28px; --ty: -28px; }
+.feed-crumb.c2 { left: 74px; top: 44px; color: #ff6b94; --tx: 0px; --ty: -38px; }
+.feed-crumb.c3 { left: 96px; top: 56px; color: #ffd15c; --tx: 28px; --ty: -26px; }
+@keyframes crumbBurst {
+  0%   { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  25%  { opacity: 1; transform: translate(calc(var(--tx) * 0.4), calc(var(--ty) * 0.4)) scale(1.15); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.7); }
+}
+.feed-pop-lbl {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
+  background: rgba(47, 133, 77, 0.94);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 99px;
+  white-space: nowrap;
+  animation: feedPopRise 1.35s ease-out forwards;
+}
+@keyframes feedPopRise {
+  0%   { opacity: 0; transform: translate(-50%, 10px) scale(0.8); }
+  25%  { opacity: 1; transform: translate(-50%, -4px) scale(1.05); }
+  100% { opacity: 0; transform: translate(-50%, -22px) scale(0.95); }
+}
+
+.rebirth-hero {
+  background: linear-gradient(145deg, #291436, #182620);
+  border: 1.5px solid #c94c8a;
+  border-radius: 20px;
+  padding: 16px;
+  margin-bottom: 12px;
+  text-align: center;
+}
+.rebirth-hero h3 { margin: 0 0 6px; font-size: 18px; color: #ffd15c; }
+.rebirth-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+.rb-stat {
+  background: rgba(12, 20, 16, 0.72);
+  border: 1px solid #443154;
+  border-radius: 14px;
+  padding: 8px;
+}
+.rb-stat b { display: block; font-size: 18px; color: #ff8ad4; }
+.rb-stat span { font-size: 11px; color: #b7c8be; }
+.rb-cost-box {
+  font-size: 16px; font-weight: 900; color: #ffd15c; margin-bottom: 10px;
+}
+.bp-rb { background: linear-gradient(135deg, #c92a58, #7b1fa2); }
 
 @keyframes breathe {
   0%, 100% { transform: scale(1.62) translateY(0px); }
